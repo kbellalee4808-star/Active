@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>inCruises 파트너 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{width:100%;overflow-x:hidden;}
+  body{
+    font-family:'Noto Sans KR',sans-serif;
+    background:#0f1117;color:#fff;
+    display:flex;flex-direction:column;align-items:center;
+    min-height:100vh;min-height:100dvh;
+  }
+  .page{
+    display:none;flex-direction:column;align-items:center;
+    width:100%;max-width:520px;padding:24px 16px 80px;
+    animation:fadeIn .3s ease;
+  }
+  .page.active{display:flex;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+  .top-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:14px;margin-bottom:24px;
+    background:linear-gradient(135deg,#f59e0b,#f97316);
+    border:none;border-radius:14px;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:700;color:#fff;
+    text-decoration:none;
+    box-shadow:0 4px 20px rgba(245,158,11,0.3);
+    transition:transform .15s;
+  }
+  .top-btn:active{transform:scale(0.97);}
+
+  .card{
+    width:100%;
+    background:linear-gradient(165deg,#1a1d2e,#141620);
+    border-radius:24px;padding:32px 24px;
+    border:1px solid rgba(255,255,255,0.06);
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:'';position:absolute;
+    top:-1px;left:-1px;right:-1px;height:3px;
+    border-radius:24px 24px 0 0;
+    background:linear-gradient(90deg,#f59e0b,#f97316);
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 14px;border-radius:20px;
+    font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:14px;
+    background:rgba(245,158,11,0.15);color:#f59e0b;
+  }
+  .card h2{font-size:24px;font-weight:800;color:#f59e0b;margin-bottom:6px;line-height:1.35;}
+  .subtitle{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:24px;line-height:1.6;}
+  .num-circle{
+    width:36px;height:36px;border-radius:50%;flex-shrink:0;
+    background:rgba(245,158,11,0.15);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:900;color:#f59e0b;
+  }
+  .section-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .section-head p{font-size:17px;font-weight:700;color:#f59e0b;}
+  .info-box{
+    background:rgba(255,255,255,0.04);border-radius:16px;
+    padding:18px 20px;margin-bottom:24px;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .info-box p{font-size:15px;line-height:1.7;color:rgba(255,255,255,0.8);}
+  .info-box strong{color:#fff;font-weight:700;}
+  .info-box .warn{margin-top:8px;color:rgba(255,255,255,0.5);font-size:13px;}
+  .vol-table{
+    width:100%;border-collapse:separate;border-spacing:0;
+    margin-bottom:20px;border-radius:14px;overflow:hidden;
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .vol-table thead th{
+    padding:13px 16px;font-size:12px;font-weight:700;
+    text-transform:uppercase;letter-spacing:1px;text-align:left;
+    background:rgba(245,158,11,0.12);color:#f59e0b;
+  }
+  .vol-table tbody td{
+    padding:13px 16px;font-size:15px;font-weight:600;
+    color:rgba(255,255,255,0.9);border-top:1px solid rgba(255,255,255,0.05);
+  }
+  .vol-table tbody tr{background:rgba(255,255,255,0.02);}
+  .vol-table tbody tr:nth-child(even){background:rgba(255,255,255,0.04);}
+  .divider{height:1px;background:rgba(255,255,255,0.06);margin:24px 0;}
+  .tip{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:16px;background:rgba(255,255,255,0.03);
+    border-radius:12px;border-left:3px solid #f59e0b;
+  }
+  .tip p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.6);}
+  .tip strong{color:rgba(255,255,255,0.85);}
+  .action-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:16px;margin-top:28px;
+    background:rgba(245,158,11,0.1);
+    border:1.5px solid rgba(245,158,11,0.3);
+    border-radius:14px;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:700;color:#f59e0b;
+    transition:background .15s,transform .15s;
+  }
+  .action-btn:active{transform:scale(0.97);background:rgba(245,158,11,0.18);}
+
+  /* Sub page */
+  .back-bar{
+    width:100%;display:flex;align-items:center;gap:10px;
+    margin-bottom:24px;cursor:pointer;padding:8px 0;
+  }
+  .back-bar span{font-size:14px;font-weight:600;color:rgba(255,255,255,0.6);}
+  .back-arrow{font-size:20px;color:#f59e0b;}
+  .sub-title{text-align:center;width:100%;margin-bottom:32px;}
+  .sub-title h2{font-size:22px;font-weight:800;color:#f59e0b;margin-bottom:6px;}
+  .sub-title p{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.5;}
+  .step-label{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:16px;}
+  .step-num{
+    width:30px;height:30px;border-radius:50%;flex-shrink:0;
+    background:rgba(245,158,11,0.15);color:#f59e0b;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;
+  }
+  .step-label p{font-size:15px;font-weight:700;color:rgba(255,255,255,0.8);}
+
+  .phone{
+    width:100%;max-width:380px;
+    background:#1b1e2e;border-radius:28px;
+    padding:18px 14px 24px;margin-bottom:36px;
+    border:2px solid rgba(255,255,255,0.08);
+    box-shadow:0 16px 50px rgba(0,0,0,0.5);
+  }
+  .phone-notch{width:100px;height:5px;background:rgba(255,255,255,0.1);border-radius:3px;margin:0 auto 18px;}
+  .screen-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding:0 4px;}
+  .in-logo{
+    width:32px;height:32px;background:#f59e0b;border-radius:7px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:14px;color:#fff;font-style:italic;
+  }
+  .screen-title{font-size:15px;font-weight:700;}
+  .menu-icon{font-size:18px;color:rgba(255,255,255,0.4);}
+  .profile-section{text-align:center;margin-bottom:20px;}
+  .avatar{
+    width:70px;height:70px;border-radius:50%;
+    background:linear-gradient(135deg,#2a3050,#1e2340);
+    margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:26px;
+  }
+  .highlight-zone{
+    position:relative;border:3px solid #ff3b3b;border-radius:14px;
+    padding:12px;margin:8px auto 10px;display:inline-block;
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{border-color:#ff3b3b;box-shadow:0 0 0 0 rgba(255,59,59,.3);}
+    50%{border-color:#ff6b6b;box-shadow:0 0 10px 3px rgba(255,59,59,.15);}
+  }
+  .highlight-label{
+    position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+    background:#ff3b3b;color:#fff;font-size:11px;font-weight:800;
+    padding:3px 10px;border-radius:8px;white-space:nowrap;
+  }
+  .eligible-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#22c55e;color:#fff;padding:7px 18px;
+    border-radius:18px;font-size:13px;font-weight:700;
+  }
+  .eligible-badge::before{
+    content:'✓';width:18px;height:18px;
+    background:rgba(255,255,255,.25);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:11px;
+  }
+  .blur-name{display:inline-block;background:rgba(255,255,255,.1);border-radius:6px;padding:2px 36px;height:20px;}
+  .profile-name{font-size:20px;font-weight:800;margin-top:10px;}
+  .profile-icons{display:flex;justify-content:center;gap:24px;margin-top:16px;font-size:20px;color:rgba(255,255,255,.3);}
+  .detail-card{
+    background:rgba(255,255,255,.04);border-radius:14px;
+    padding:18px;margin-bottom:14px;
+    border:1px solid rgba(255,255,255,.06);text-align:center;
+  }
+  .small-avatar{
+    width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,#2a3050,#1e2340);
+    margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:16px;
+  }
+  .detail-name{font-size:15px;font-weight:700;margin-bottom:4px;}
+  .detail-url{font-size:11px;color:rgba(255,255,255,.35);margin-bottom:14px;}
+  .detail-eligible{
+    display:inline-block;background:rgba(34,197,94,.12);
+    color:#22c55e;padding:4px 12px;border-radius:10px;
+    font-size:12px;font-weight:700;margin-bottom:6px;
+  }
+  .detail-date{font-size:12px;color:rgba(255,255,255,.5);}
+  .volume-section{
+    background:rgba(255,255,255,.04);border-radius:14px;
+    padding:14px 18px;border:1px solid rgba(255,255,255,.06);
+  }
+  .vol-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .vol-row:last-child{border-bottom:none;}
+  .vol-label{font-size:13px;font-weight:600;color:rgba(255,255,255,.7);}
+  .vol-value{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.6);}
+  .status-x{
+    width:20px;height:20px;border-radius:50%;border:2px solid #ef4444;
+    display:flex;align-items:center;justify-content:center;
+    font-size:10px;color:#ef4444;font-weight:800;
+  }
+  .status-ok{
+    width:20px;height:20px;border-radius:50%;border:2px solid #22c55e;
+    display:flex;align-items:center;justify-content:center;
+    font-size:10px;color:#22c55e;font-weight:800;
+  }
+  .callout{
+    display:flex;align-items:center;gap:10px;margin-top:14px;
+    padding:12px 14px;background:rgba(255,59,59,.08);
+    border:1px solid rgba(255,59,59,.2);border-radius:12px;
+  }
+  .callout p{font-size:12px;line-height:1.6;color:rgba(255,255,255,.7);}
+  .callout strong{color:#ff6b6b;}
+</style>
+</head>
+<body>
+
+<!-- ===== MAIN PAGE ===== -->
+<div class="page active" id="main">
+
+  <a href="https://www.incruises.com" target="_blank" rel="noopener" class="top-btn">
+    🌐 inCruises 공식 홈페이지
+  </a>
+
+  <div class="card">
+    <div class="badge">⚡ 필수 확인</div>
+    <h2>파트너라면<br>꼭 알아야 하는 두 가지</h2>
+    <p class="subtitle">5가지 소득원을 받기 위한 필수 조건이에요!<br>아래 두 가지를 꼭 확인해 주세요 😊</p>
+
+    <div class="section-head">
+      <div class="num-circle">1</div>
+      <p>파트너 갱신비 납부</p>
+    </div>
+    <div class="info-box">
+      <p>6개월마다 <strong>$95</strong>의 파트너 갱신비를 납부해야 합니다.</p>
+      <p class="warn">⚠️ 안내 메세지가 발송되지만, 미납 30일 이상 경과 시 상위 스폰서에게 롤업됩니다. (미납 시 수동결제 해주세요!)</p>
+    </div>
+
+    <div class="section-head">
+      <div class="num-circle">2</div>
+      <p>직추 최소 활성화</p>
+    </div>
+    <div class="info-box" style="margin-bottom:16px;">
+      <p><strong>직추 활성화 요건</strong>을 확인해 주세요!<br>직추 금액에 따라 활성화되는 기간이 달라져요 😊</p>
+    </div>
+
+    <table class="vol-table">
+      <thead><tr><th>직추 생산액</th><th>활성화 기간</th></tr></thead>
+      <tbody>
+        <tr><td>$200</td><td>30일 활성화</td></tr>
+        <tr><td>$600</td><td>90일 활성화</td></tr>
+        <tr><td>$1,200</td><td>180일 활성화</td></tr>
+        <tr><td>$2,400</td><td>365일 활성화</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider"></div>
+    <div class="tip">
+      <span style="font-size:18px;flex-shrink:0;">💡</span>
+      <p>매달 $200씩 꾸준히 직추해도 되고, 한 번에 크게 직추해서 장기간 활성화하는 것도 가능해요! <strong>본인에게 맞는 방법</strong>을 선택하세요 😊</p>
+    </div>
+
+    <button class="action-btn" onclick="goTo('appguide')">
+      📱 앱에서 확인하는 법 보기 →
+    </button>
+  </div>
+</div>
+
+<!-- ===== APP GUIDE PAGE ===== -->
+<div class="page" id="appguide">
+
+  <div class="back-bar" onclick="goTo('main')">
+    <span class="back-arrow">←</span>
+    <span>돌아가기</span>
+  </div>
+
+  <div class="sub-title">
+    <h2>📱 앱에서 확인하는 법</h2>
+    <p>본인의 보상 적격 여부와<br>활성화 날짜를 꼭 확인하세요!</p>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step-label">
+    <div class="step-num">1</div>
+    <p>보상 페이지에서 자격 확인</p>
+  </div>
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="screen-header">
+      <div class="in-logo">in</div>
+      <span class="screen-title">보상</span>
+      <span class="menu-icon">☰</span>
+    </div>
+    <div class="profile-section">
+      <div class="avatar">👤</div>
+      <div class="highlight-zone" style="margin-top:6px;">
+        <div class="highlight-label">👀 여기를 확인하세요!</div>
+        <div class="eligible-badge">자격이 있는</div>
+      </div>
+      <div class="profile-name"><span class="blur-name"></span></div>
+      <div class="profile-icons">
+        <span>⊞</span><span>?</span><span>🎥</span><span>🔔</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-label">
+    <div class="step-num">2</div>
+    <p>보상 적격 날짜 & 볼륨 확인</p>
+  </div>
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="detail-card">
+      <div class="small-avatar">👤</div>
+      <div class="detail-name"><span class="blur-name"></span></div>
+      <div class="detail-url" style="margin-bottom:14px;">your-id.incruises.com</div>
+      <div class="highlight-zone">
+        <div class="highlight-label">📅 날짜 꼭 확인!</div>
+        <div class="detail-eligible">보상 적격</div>
+        <div class="detail-date" style="margin-top:5px;">Until <strong style="color:#fff;">YYYY년 MM월 DD일</strong></div>
+      </div>
+    </div>
+    <div class="volume-section">
+      <div class="vol-row"><span class="vol-label">1개월 볼륨</span><span class="vol-value">$0.00 / $200.00 <span class="status-x">✕</span></span></div>
+      <div class="vol-row"><span class="vol-label">3개월 볼륨</span><span class="vol-value">$0.00 / $600.00 <span class="status-x">✕</span></span></div>
+      <div class="vol-row"><span class="vol-label">6개월 볼륨</span><span class="vol-value">$0.00 / $1,200.00 <span class="status-x">✕</span></span></div>
+      <div class="vol-row"><span class="vol-label">12개월 볼륨</span><span class="vol-value">$4,600 / $2,400.00 <span class="status-ok">✓</span></span></div>
+    </div>
+    <div class="callout">
+      <span style="font-size:18px;flex-shrink:0;">👆</span>
+      <p><strong>직추 $200마다 30일씩 활성화 기간이 늘어납니다.</strong><br><br>직추를 통해 볼륨을 채워주세요!</p>
+    </div>
+  </div>
+
+  <button class="action-btn" onclick="goTo('main')" style="max-width:380px;">
+    ← 메인으로 돌아가기
+  </button>
+</div>
+
+<script>
+function goTo(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id!=='main'){history.pushState({page:id},'',' ');}
+}
+window.addEventListener('popstate',function(e){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  var pg=(e.state&&e.state.page)?e.state.page:'main';
+  document.getElementById(pg).classList.add('active');
+  window.scrollTo(0,0);
+});
+history.replaceState({page:'main'},'');
+</script>
+</body>
+</html>
